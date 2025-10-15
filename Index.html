@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for You ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /*
+         * Renovated Stylesheet
+         * Key Changes:
+         * - CSS Variables for easy theme changes (colors, fonts).
+         * - Smoother transitions and animations.
+         * - Improved layout using modern CSS (Flexbox/Grid).
+         * - Better visual hierarchy and spacing.
+        */
+
+        :root {
+            --primary-color: #d00000;
+            --accent-color: #ff8fa3;
+            --accent-hover: #ff758f;
+            --text-color: #333;
+            --bg-color: #fde2e4;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        /* --- Base Setup --- */
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            background-image: url('https://images.unsplash.com/photo-1524128526398-75899a5311b7?auto=format&fit=crop&q=80&w=1887');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-color);
+            display: grid; /* Using Grid for robust centering */
+            place-items: center;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Page Structure & Transitions --- */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: translateY(20px);
+        }
+        
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* --- Content Box --- */
+        .content {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(40, 0, 10, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            /* Important for the 'No' button positioning */
+            position: relative; 
+        }
+
+        /* --- Typography & Elements --- */
+        h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 2.8rem); /* Responsive font size */
+            color: var(--primary-color);
+            margin: 0 0 0.5rem;
+        }
+
+        p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .gif {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            font-family: var(--font-body);
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            /* Smooth transition for all properties */
+            transition: all 0.3s ease; 
+        }
+
+        .button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 7px 25px rgba(255, 117, 143, 0.4);
+            background-color: var(--accent-hover);
+        }
+        
+        /* --- The Playful 'No' Button --- */
+        #no-button {
+            background-color: #ccc;
+            /* Absolute position is required for movement */
+            position: absolute; 
+            transition: all 0.2s ease-out; /* Faster transition for frantic movement */
+        }
+        #no-button:hover {
+            background-color: #bbb;
+            transform: scale(0.8); /* Shrinks when you try to catch it */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-page" class="page active">
+        <main class="content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N2eDRnaGN2ZzV3bTY0ZHZ4Mms0dDNyN2VwcXB5bXg5bHE4amZkOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/G1e3kdvSccjcqfM42p/giphy.gif" alt="cute waving gif" class="gif">
+            <h1>Hey Khushi... 🤫</h1>
+            <p>I have a secret little message just for you.</p>
+            <button class="button" onclick="showPage('compliment-page')">Tell me more!</button>
+        </main>
+    </div>
+
+    <div id="compliment-page" class="page">
+        <main class="content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWFhNW51c3R5ZWd4aWZnNWw1b2R1bHN5OXp4ZnNna3E1ZnJ6NTF3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/OY6d6gS6g7s2s/giphy.gif" alt="blushing bear gif" class="gif">
+            <h1>Just a quick thought... 😊</h1>
+            <p>Your smile seriously brightens up my whole day. It's one of my favorite things!</p>
+            <button class="button" onclick="showPage('question-page')">Aww, thank you... 🙏</button>
+        </main>
+    </div>
+
+    <div id="question-page" class="page">
+        <main class="content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2R4OTk4NDd5OWZtNHgxY3VnMTM4enJhY2Z3bTV0eWZ2ZmlqZjhocCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="cute question gif" class="gif">
+            <h1>Okay, here it goes... 👉👈</h1>
+            <p>Will you make me the happiest person and go on a date with me?</p>
+            <div class="buttons">
+                <button class="button" onclick="showPage('yes-page')">Yes! 🥰</button>
+                <button id="no-button" class="button">No 🤪</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="yes-page" class="page">
+        <main class="content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDJnNXYyb3JpN2NqZmF4NTZtbGZoN2VpaTljM2JzZ2E1cnRzMXRkbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/sVnKj2wDhUTsFKFWhx/giphy.gif" alt="celebration dance gif" class="gif">
+            <h1>YAYYY! You said yes! 🥳</h1>
+            <p>I'll text you to plan something amazing. Get ready for a great time! 💖</p>
+        </main>
+    </div>
+
+    <script>
+        /**
+         * Renovated JavaScript
+         * Key Changes:
+         * - Cleaner page transition logic.
+         * - Well-commented code.
+         * - More efficient 'No' button movement logic.
+        */
+
+        // Function to switch between pages with a smooth transition
+        function showPage(pageId) {
+            const activePage = document.querySelector('.page.active');
+            const newPage = document.getElementById(pageId);
+
+            if (activePage) {
+                activePage.classList.remove('active');
+            }
+            if (newPage) {
+                newPage.classList.add('active');
+            }
+        }
+
+        // --- Playful 'No' Button Logic ---
+        const noButton = document.getElementById('no-button');
+        const container = noButton.closest('.content'); // The box it moves within
+
+        // Function to make the button run away
+        const moveButton = () => {
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            // Calculate the maximum possible positions to keep the button inside
+            const maxX = containerRect.width - buttonRect.width;
+            const maxY = containerRect.height - buttonRect.height;
+            
+            // Generate random positions
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Apply the new positions
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+        };
+        
+        // Trigger the movement on mouse hover
+        noButton.addEventListener('mouseover', moveButton);
+
+        // Add a funny alert if they manage to click it
+        noButton.addEventListener('click', () => {
+            alert('Impressive! But the answer is still Yes, right? 😉');
+        });
+
+    </script>
+</body>
+</html>
+
